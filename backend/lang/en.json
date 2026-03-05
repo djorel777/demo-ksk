@@ -1,0 +1,9 @@
+{
+  "invalid_credentials": "Invalid phone or password.",
+  "unauthorized": "Authorization required.",
+  "forbidden": "Insufficient permissions.",
+  "not_found": "Record not found.",
+  "validation_failed": "Validation error.",
+  "route_not_found": "Route not found.",
+  "bad_request": "Invalid request."
+}

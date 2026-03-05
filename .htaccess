@@ -1,0 +1,18 @@
+Options -Indexes
+RewriteEngine On
+AddDefaultCharset UTF-8
+AddCharset UTF-8 .html .css .js .json .txt
+
+# Route API calls to PHP backend entrypoint.
+RewriteCond %{HTTP:Authorization} ^(.+)$
+RewriteRule ^api(?:/.*)?$ backend/public/index.php [QSA,L,E=HTTP_AUTHORIZATION:%1]
+RewriteRule ^api(?:/.*)?$ backend/public/index.php [QSA,L]
+
+# Serve built frontend assets from /frontend/dist when they exist.
+RewriteCond %{DOCUMENT_ROOT}/frontend/dist/$1 -f [OR]
+RewriteCond %{DOCUMENT_ROOT}/frontend/dist/$1 -d
+RewriteRule ^(.*)$ frontend/dist/$1 [L]
+
+# SPA fallback.
+RewriteRule ^$ frontend/dist/index.html [L]
+RewriteRule ^.*$ frontend/dist/index.html [L]
